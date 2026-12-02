@@ -216,7 +216,8 @@ window.PAGE = { render: function () {
 
   // 主委的話
   var cs = ['c1', 'c2', 'c3'];
-  var shownMsgs = S.draft ? MESSAGES : MESSAGES.filter(function (m) { return m.text; });
+    var shownMsgs = MESSAGES;   // 三位都顯示；還沒寫的話只放照片與姓名
+
   if (!shownMsgs.length) $('#words').hidden = true;
   $('#msgs').className = 'msgs n' + shownMsgs.length;
   if (shownMsgs.length === 1) { $('#words h2').textContent = shownMsgs[0].role + '的話'; $('#words .sec-head p').textContent = '邀請您與我們同行'; }
