@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>捐款芳名錄｜暖心壢量·寒冬送暖｜桃園市中壢家長會長協會 公益列車</title>
+<meta name="description" content="感謝歷年支持暖心壢量·寒冬送暖的機關團體與個人。">
+<meta property="og:title" content="捐款芳名錄｜暖心壢量·寒冬送暖">
+<meta property="og:image" content="https://athenaleetw.github.io/gongyi/assets/img/og.jpg">
+<meta property="og:url" content="https://athenaleetw.github.io/gongyi/donors.html">
+<meta name="theme-color" content="#F6E9C9">
+<link rel="icon" href="assets/img/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Montserrat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo-192.png" alt="桃園市中壢家長會長協會 logo"><span><b>桃園市中壢家長會長協會</b><small>公益列車系列活動</small></span></a>
+    <button class="menu-btn" aria-label="選單" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a class="l" href="index.html#campaign">本屆活動</a>
+      <a class="l" href="history.html">歷年足跡</a>
+      <a class="l" href="donors.html" aria-current="page">芳名錄</a>
+      <a class="l" href="index.html#video">影音</a>
+      <a class="l" href="report.html">匯款回報</a>
+      <a class="btn btn-main btn-s" href="index.html#donate">我要捐款</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div data-bunting></div>
+  <div class="page-head wrap">
+    <h1>捐款芳名錄</h1>
+    <p>謝謝每一位與孩子站在一起的朋友。<span id="maskNote"></span></p>
+  </div>
+  <nav class="yearnav" aria-label="年度"><div class="wrap" id="tabs" role="tablist"></div></nav>
+  <section class="sec" style="padding-top:30px"><div class="wrap" id="list"></div></section>
+</main>
+
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/donors.js"></script>
+<script src="assets/js/common-foot.js"></script>
+<script>
+window.PAGE = { render: function () {
+  var U = window.U, $ = U.$, $$ = U.$$, esc = U.esc;
+  var have = Object.keys(DONORS).sort().reverse();
+  var all = [2026, 2025, 2024, 2023, 2022, 2021, 2020].map(String);
+  var mask = SITE.maskPastIndividuals;
+  $('#maskNote').textContent = mask ? '個人姓名以遮蔽第二字方式呈現；如需更正、改以全名或匿名呈現，請來信 ' + SITE.contact.email + '。' : '';
+
+  $('#tabs').innerHTML = all.map(function (y) { return '<button type="button" role="tab" data-y="' + y + '">' + y + '</button>'; }).join('');
+
+  function show(y) {
+    $$('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-y') === y); });
+    var d = DONORS[y];
+    if (!d) { $('#list').innerHTML = '<div class="dn-sec empty">' + y + ' 年芳名錄整理中，敬請期待。</div>'; return; }
+    var lines = ['指導單位', '主辦單位', '合辦單位', '協辦單位', '贊助單位'].filter(function (k) { return d[k] && d[k].length; }).map(function (k) {
+      return '<p class="org-line"><b>' + k + '</b>　' + d[k].map(esc).join('、') + '</p>';
+    }).join('');
+    var orgs = d['機關團體捐款'] || [], ppl = d['個人捐款'] || [];
+    $('#list').innerHTML =
+      '<div class="dn-sec"><h3>' + icon('star') + y + ' 年 共同參與單位</h3>' + lines + '</div>' +
+      '<div class="dn-sec"><h3>' + icon('bank') + '感謝機關團體捐款 <span class="cnt">' + orgs.length + '</span></h3><div class="names orgs">' + orgs.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div></div>' +
+      '<div class="dn-sec"><h3>' + icon('heart') + '感謝個人捐款 <span class="cnt">' + ppl.length + '</span></h3><div class="names">' + ppl.map(function (n) { return '<span>' + esc(mask ? maskName(n) : n) + '</span>'; }).join('') + '</div></div>';
+  }
+  $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-y')); history.replaceState(null, '', '#' + b.getAttribute('data-y')); }); });
+  var start = (location.hash || '').slice(1);
+  show(all.indexOf(start) >= 0 ? start : have[0]);
+} };
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

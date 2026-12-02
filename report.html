@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>匯款回報｜暖心壢量·寒冬送暖｜桃園市中壢家長會長協會 公益列車</title>
+<meta name="description" content="匯款完成後請填寫匯款回報，方便財務組對帳、開立收據及列名芳名錄。">
+<meta property="og:title" content="匯款回報｜暖心壢量·寒冬送暖">
+<meta property="og:image" content="https://athenaleetw.github.io/gongyi/assets/img/og.jpg">
+<meta property="og:url" content="https://athenaleetw.github.io/gongyi/report.html">
+<meta name="theme-color" content="#F6E9C9">
+<link rel="icon" href="assets/img/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Montserrat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo-192.png" alt="桃園市中壢家長會長協會 logo"><span><b>桃園市中壢家長會長協會</b><small>公益列車系列活動</small></span></a>
+    <button class="menu-btn" aria-label="選單" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a class="l" href="index.html#campaign">本屆活動</a>
+      <a class="l" href="history.html">歷年足跡</a>
+      <a class="l" href="donors.html">芳名錄</a>
+      <a class="l" href="index.html#video">影音</a>
+      <a class="l" href="report.html" aria-current="page">匯款回報</a>
+      <a class="btn btn-main btn-s" href="index.html#donate">我要捐款</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div data-bunting></div>
+  <div class="page-head wrap">
+    <h1>匯款回報</h1>
+    <p>謝謝您的愛心！匯款完成後填寫這張表單，財務組對帳後會開立收據，並依您選擇的方式列名芳名錄。約 2 分鐘。</p>
+  </div>
+
+  <section class="wrap" style="padding-bottom:60px">
+    <div class="form" id="formBox">
+      <div class="bankcard" style="margin-bottom:24px;padding:18px 22px" id="bankmini"></div>
+      <form id="f" novalidate>
+        <fieldset>
+          <legend><span class="no c1">1</span>捐款人</legend>
+          <div class="f"><span class="lb">身分 <span class="req">*</span></span>
+            <div class="opts"><label><input type="radio" name="type" value="個人" checked>個人</label><label><input type="radio" name="type" value="公司團體">公司・團體</label></div></div>
+          <div class="f"><label for="name"><span id="nameLb">姓名</span>（收據抬頭） <span class="req">*</span></label><input type="text" id="name" name="name" maxlength="60" autocomplete="name"></div>
+          <div class="f" id="contactBox" hidden><label for="contact">聯絡人姓名 <span class="req">*</span></label><input type="text" id="contact" name="contact" maxlength="30"></div>
+          <div class="grid2">
+            <div class="f"><label for="phone">手機 <span class="req">*</span></label><input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="12" placeholder="0912345678" autocomplete="tel"></div>
+            <div class="f"><label for="email">Email <span id="emailReq" class="req" hidden>*</span></label><input type="email" id="email" name="email" maxlength="80" autocomplete="email"><div class="hint">選電子收據者必填</div></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="no c2">2</span>匯款資料</legend>
+          <div class="grid2">
+            <div class="f"><label for="amount">匯款金額（元） <span class="req">*</span></label><input type="number" id="amount" name="amount" min="1" step="1" inputmode="numeric"></div>
+            <div class="f"><label for="date">匯款日期 <span class="req">*</span></label><input type="date" id="date" name="date"></div>
+          </div>
+          <div class="f"><span class="lb">匯款方式 <span class="req">*</span></span>
+            <div class="opts"><label><input type="radio" name="method" value="ATM／網路轉帳" checked>ATM／網路轉帳</label><label><input type="radio" name="method" value="臨櫃匯款">臨櫃匯款</label><label><input type="radio" name="method" value="現金交付協會幹部">現金交付協會幹部</label></div></div>
+          <div class="f" id="last5Box"><label for="last5">匯出帳號末五碼 <span class="req">*</span></label><input type="text" id="last5" name="last5" inputmode="numeric" maxlength="5" placeholder="例如 12345"><div class="hint">對帳用，存摺或轉帳明細上可以看到</div></div>
+          <div class="f" id="collectorBox" hidden><label for="collector">收款幹部姓名 <span class="req">*</span></label><input type="text" id="collector" name="collector" maxlength="30"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="no c3">3</span>收據與芳名錄</legend>
+          <div class="f"><span class="lb">收據 <span class="req">*</span></span>
+            <div class="opts"><label><input type="radio" name="receipt" value="紙本收據（郵寄）" checked>紙本收據（郵寄）</label><label><input type="radio" name="receipt" value="電子收據（Email）">電子收據（Email）</label><label><input type="radio" name="receipt" value="不需要收據">不需要收據</label></div></div>
+          <div class="f" id="addrBox"><label for="address">收據郵寄地址 <span class="req">*</span></label><input type="text" id="address" name="address" maxlength="120" autocomplete="street-address"></div>
+          <div class="f"><span class="lb">芳名錄呈現方式 <span class="req">*</span></span>
+            <div class="opts" id="displayOpts"></div></div>
+          <div class="f" id="schoolBox" hidden><label for="school">指定認捐學校（選填）</label><input type="text" id="school" name="school" maxlength="40"><div class="hint">捐款 5 萬元以上（鑽石級）可指定認捐學校</div></div>
+          <div class="f"><label for="note">備註</label><textarea id="note" name="note" maxlength="300"></textarea></div>
+        </fieldset>
+
+        <div class="f" id="privacy">
+          <label class="consent"><input type="checkbox" id="consent"><span>我已閱讀並同意下方個人資料使用說明 <span class="req">*</span></span></label>
+          <details class="privacy"><summary>個人資料使用說明</summary>
+            <ol>
+              <li>蒐集者：桃園市中壢家長會長協會。</li>
+              <li>目的：捐款對帳、開立收據、依您選擇的方式列名芳名錄，以及寄送活動成果。</li>
+              <li>類別：姓名或名稱、聯絡人、手機、Email、郵寄地址、捐款金額與匯款資訊。</li>
+              <li>期間與地區：於本會業務需要及會計憑證保存期間內，於臺灣地區使用。</li>
+              <li>對象：僅本會財務組及承辦人員使用，不提供第三人；芳名錄依您選擇的方式公開。</li>
+              <li>權利：您可來信請求查詢、閱覽、補充、更正、停止使用或刪除您的資料。</li>
+              <li>未填寫必填資料，本會將無法完成對帳及開立收據。</li>
+            </ol>
+          </details>
+        </div>
+        <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn btn-main" type="submit" id="send" style="width:100%">送出匯款回報</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common-foot.js"></script>
+<script>
+window.PAGE = { render: function () {
+  var U = window.U, $ = U.$, $$ = U.$$, esc = U.esc, fmt = U.fmt;
+  var b = SITE.bank;
+  $('#bankmini').innerHTML = '<div class="lbl">公益列車專戶　' + esc(b.code) + ' ' + esc(b.bank) + '</div><div class="line"><div class="acct" style="font-size:26px;margin:0">' + esc(b.account) + '</div><button class="copy" type="button" data-copy="' + esc(b.account.replace(/-/g, '')) + '">' + icon('copy') + '複製帳號</button></div><div class="lbl">戶名：' + esc(b.holder) + '</div>';
+
+  function val(n) { var el = $('[name="' + n + '"]:checked') || $('#' + n); return el ? String(el.value).trim() : ''; }
+  function sync() {
+    var org = val('type') === '公司團體';
+    $('#nameLb').textContent = org ? '公司・團體名稱' : '姓名';
+    $('#contactBox').hidden = !org;
+    var m = val('method');
+    $('#last5Box').hidden = m === '現金交付協會幹部';
+    $('#collectorBox').hidden = m !== '現金交付協會幹部';
+    var r = val('receipt');
+    $('#addrBox').hidden = r !== '紙本收據（郵寄）';
+    $('#emailReq').hidden = r !== '電子收據（Email）';
+    $('#schoolBox').hidden = !(Number(val('amount')) >= 50000);
+    var cur = val('display');
+    var opts = org ? ['全名', '匿名（愛心團體）'] : ['全名', '遮第二字（如：王○明）', '匿名（愛心人士）'];
+    if ($('#displayOpts').getAttribute('data-k') !== String(org)) {
+      $('#displayOpts').setAttribute('data-k', String(org));
+      $('#displayOpts').innerHTML = opts.map(function (o, i) { return '<label><input type="radio" name="display" value="' + o + '"' + ((o === cur || (!cur && i === 0)) ? ' checked' : '') + '>' + o + '</label>'; }).join('');
+    }
+  }
+  $('#f').addEventListener('change', sync); $('#amount').addEventListener('input', sync); sync();
+  var t = new Date(); $('#date').value = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+
+  function check(p) {
+    if (!p.name) return '請填寫' + (p.type === '公司團體' ? '公司・團體名稱' : '姓名');
+    if (p.type === '公司團體' && !p.contact) return '請填寫聯絡人姓名';
+    if (!/^09\d{8}$/.test(p.phone)) return '手機請填 09 開頭 10 碼';
+    if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return 'Email 格式不正確';
+    if (p.receipt === '電子收據（Email）' && !p.email) return '選電子收據請填 Email';
+    if (!(p.amount > 0)) return '請填匯款金額';
+    if (!p.date) return '請選匯款日期';
+    if (p.method !== '現金交付協會幹部' && !/^\d{5}$/.test(p.last5)) return '帳號末五碼請填 5 個數字';
+    if (p.method === '現金交付協會幹部' && !p.collector) return '請填收款幹部姓名';
+    if (p.receipt === '紙本收據（郵寄）' && !p.address) return '請填收據郵寄地址';
+    if (!p.consent) return '請勾選同意個人資料使用說明';
+    return '';
+  }
+  $('#f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p = { action: 'report', type: val('type'), name: val('name'), contact: val('contact'), phone: val('phone').replace(/[\s-]/g, ''), email: val('email'),
+      amount: Number(val('amount')), date: val('date'), method: val('method'), last5: val('last5'), collector: val('collector'),
+      receipt: val('receipt'), address: val('address'), display: val('display'), school: val('school'), note: val('note'),
+      consent: $('#consent').checked, website: $('#website').value };
+    if ($('#last5Box').hidden) p.last5 = ''; if ($('#collectorBox').hidden) p.collector = ''; if ($('#addrBox').hidden) p.address = ''; if ($('#contactBox').hidden) p.contact = ''; if ($('#schoolBox').hidden) p.school = '';
+    var msg = check(p); $('#err').textContent = msg; if (msg) return;
+    var btn = $('#send'); btn.disabled = true; btn.textContent = '送出中…';
+    var req = SITE.api
+      ? fetch(SITE.api, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      : new Promise(function (ok) { setTimeout(function () { ok({ ok: true, code: 'R-試用', demo: true }); }, 500); });
+    req.then(function (r) {
+      if (!r.ok) throw new Error(r.msg || '送出失敗');
+      $('#formBox').innerHTML = '<div class="done"><span class="ic c4">' + icon('check') + '</span><h2 style="margin:14px 0 6px">謝謝您的愛心！</h2><p>回報編號</p><div class="code">' + esc(r.code) + '</div>' +
+        '<p style="margin-top:14px">' + esc(p.name) + '　NT$ ' + fmt(p.amount) + '　' + esc(p.date) + '</p><p class="note">財務組對帳後，將依您選擇的方式開立收據。如有疑問請來信 ' + esc(SITE.contact.email) + '，並告知回報編號。</p>' +
+        (r.demo ? '<p class="chk" style="font-size:14px">試用模式：資料沒有真的送出</p>' : '') +
+        '<p style="margin-top:20px"><a class="btn btn-soft" href="index.html">回首頁</a></p></div>';
+      window.scrollTo(0, 0);
+    }).catch(function (err) {
+      $('#err').textContent = (err && err.message && err.message.length > 4 ? err.message : '網路忙線，資料尚未送出。請稍等一分鐘再按一次。');
+      btn.disabled = false; btn.textContent = '送出匯款回報';
+    });
+  });
+} };
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

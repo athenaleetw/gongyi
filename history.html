@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歷年足跡｜暖心壢量·寒冬送暖｜桃園市中壢家長會長協會 公益列車</title>
+<meta name="description" content="2020 年起，桃園市中壢家長會長協會每年寒冬為弱勢學生送上年菜、禮券與學用品。看看八年來的每一屆。">
+<meta property="og:title" content="歷年足跡｜暖心壢量·寒冬送暖">
+<meta property="og:image" content="https://athenaleetw.github.io/gongyi/assets/img/og.jpg">
+<meta property="og:url" content="https://athenaleetw.github.io/gongyi/history.html">
+<meta name="theme-color" content="#F6E9C9">
+<link rel="icon" href="assets/img/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Montserrat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo-192.png" alt="桃園市中壢家長會長協會 logo"><span><b>桃園市中壢家長會長協會</b><small>公益列車系列活動</small></span></a>
+    <button class="menu-btn" aria-label="選單" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a class="l" href="index.html#campaign">本屆活動</a>
+      <a class="l" href="history.html" aria-current="page">歷年足跡</a>
+      <a class="l" href="donors.html">芳名錄</a>
+      <a class="l" href="index.html#video">影音</a>
+      <a class="l" href="report.html">匯款回報</a>
+      <a class="btn btn-main btn-s" href="index.html#donate">我要捐款</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div data-bunting></div>
+  <div class="page-head wrap">
+    <h1>歷年足跡</h1>
+    <p>從 2020 年 1 月第一份年菜開始，每一屆都有會長、企業、社團與熱心朋友一起，陪伴孩子度過寒冬。</p>
+  </div>
+  <nav class="yearnav" aria-label="年度"><div class="wrap" id="yearnav"></div></nav>
+  <div id="years"></div>
+</main>
+
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common-foot.js"></script>
+<script>
+window.PAGE = { render: function () {
+  var U = window.U, $ = U.$, fmt = U.fmt, esc = U.esc;
+  var ys = YEARS.slice().reverse();
+  $('#yearnav').innerHTML = ys.map(function (y) { return '<a href="#y' + y.year + '">' + y.year + '</a>'; }).join('');
+  var cs = ['c1', 'c2', 'c3', 'c4'];
+  function leader(y, n) {
+    var L = y.leader; if (!L) return '';
+    var av = L.photo ? '<img class="avatar" src="' + esc(L.photo) + '" alt="' + esc(L.title + ' ' + L.name) + '">' : '<span class="avatar ' + cs[n % 4] + '">' + esc(L.name.charAt(0)) + '</span>';
+    return '<div class="leader">' + av + '<div><small>' + esc(L.title) + (L.verb ? '・' + esc(L.verb) : '') + '</small><b>' + esc(L.name) + '</b></div></div>';
+  }
+  $('#years').innerHTML = ys.map(function (y, n) {
+    function fact(ic, c, label, val, f, wide) {
+      if (!val && !(SITE.draft && y.check.indexOf(f) >= 0)) return '';
+      return '<div class="fact' + (wide ? ' wide' : '') + '"><span class="ic ' + c + '">' + icon(ic) + '</span><div><small>' + label + '</small><b>' + (val ? esc(val) : '待補') + '</b>' + U.chk(y, f) + '</div></div>';
+    }
+    var gal = '', pano = '';
+    if (y.pano) pano = '<img class="pano" data-zoom loading="lazy" src="assets/photos/' + y.year + '-1.jpg" alt="' + y.year + ' ' + esc(y.title) + ' 大合照">';
+    for (var k = y.pano ? 2 : 1; k <= y.photos; k++) {
+      var cap = y.captions && y.captions[k];
+      var img = '<img data-zoom loading="lazy" src="assets/photos/' + y.year + '-' + k + '.jpg" alt="' + (cap ? esc(cap) : y.year + ' ' + esc(y.title) + ' 活動照片 ' + k) + '">';
+      gal += cap ? '<figure class="gcap">' + img + '<figcaption>' + esc(cap) + '</figcaption></figure>' : img;
+    }
+    var vid = y.video ? '<div class="video" data-yt="' + y.video + '"' + (y.poster ? ' data-poster="' + y.poster + '"' : '') + ' data-cap="' + y.year + ' ' + esc(y.title) + '"></div>'
+                      : '<div class="panel empty">' + icon('image') + ' 影片整理中</div>';
+    return '<section class="yr-sec" id="y' + y.year + '"><div class="wrap">' +
+      '<div class="yr-head"><span class="badge" style="background:' + ['#E9877A', '#E5A72F', '#7FB3BC', '#9C9A5C'][n % 4] + '">' + y.year + '</span>' +
+      '<div><div class="sub">第 ' + y.edition + ' 屆' + (y.turn ? '　<span class="chip" style="padding:2px 10px;font-size:13px;color:#fff;background:var(--btn)">暖心壢量起點</span>' : '') + '</div><h2>' + esc(y.title) + '</h2>' + (y.subtitle ? '<div class="sub">' + esc(y.subtitle) + '</div>' : '') + '</div>' + leader(y, n) + '</div>' +
+      '<div class="facts-row">' +
+        fact('calendar', 'c2', '日期', y.date, 'date') +
+        fact('school', 'c1', '受贈學校', y.schools ? y.schools + ' 所' : '', 'schools') +
+        fact('users', 'c4', '受贈學生', y.students ? (y.about ? '約 ' : '') + fmt(y.students) + ' 人' : '', 'students') +
+        fact('pin', 'c3', '地點', y.place, 'place') +
+        fact('gift', 'c5', '捐贈內容', y.gift, 'gift', true) +
+        fact('heart', 'c3', '範圍', y.scope, 'scope', true) +
+      '</div>' +
+      pano + '<div class="yr-body"><div class="gallery' + (y.pano ? ' even' + ((y.photos - 1) % 2 ? ' odd' : '') : '') + '">' + gal + '</div><div>' + vid + (y.story ? '<p class="story" style="margin-top:16px">' + esc(y.story) + '</p>' : '') + '</div></div>' +
+      '</div></section>';
+  }).join('');
+} };
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
