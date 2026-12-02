@@ -24,7 +24,7 @@ window.SITE = {
   contact: {
     org: '桃園市中壢家長會長協會',
     address: '桃園市中壢區領航北路二段151號2樓',
-    person: '李純毓 秘書長',
+    person: '活動主委 彭政銘、執行長 沈美華',
     email: 'Athenalee.tw@gmail.com'
   },
 
