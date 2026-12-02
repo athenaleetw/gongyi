@@ -90,7 +90,7 @@
 <!-- 主委的話 -->
 <section class="sec paper" id="words">
   <div class="wrap">
-    <div class="sec-head"><span class="badge">02</span><h2>主委的話</h2><p>來自活動主委、榮譽主委與理事長的邀請</p></div>
+    <div class="sec-head"><span class="badge">02</span><h2>主委的話</h2><p>來自主委、執行長與榮譽主委的邀請</p></div>
     <div class="msgs" id="msgs"></div>
   </div>
 </section>
@@ -216,8 +216,7 @@ window.PAGE = { render: function () {
 
   // 主委的話
   var cs = ['c1', 'c2', 'c3'];
-    var shownMsgs = MESSAGES;   // 三位都顯示；還沒寫的話只放照片與姓名
-
+  var shownMsgs = MESSAGES;   // 三位都顯示；還沒寫的話只放照片與姓名
   if (!shownMsgs.length) $('#words').hidden = true;
   $('#msgs').className = 'msgs n' + shownMsgs.length;
   if (shownMsgs.length === 1) { $('#words h2').textContent = shownMsgs[0].role + '的話'; $('#words .sec-head p').textContent = '邀請您與我們同行'; }
