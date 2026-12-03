@@ -104,7 +104,6 @@
               <div class="opts"><label><input type="radio" name="dispMode" value="全名" checked>全名</label><label><input type="radio" name="dispMode" value="遮蔽">遮蔽（如：王○明）</label><label><input type="radio" name="dispMode" value="匿名">匿名（愛心人士）</label></div></div>
             <div class="f"><div class="showname">芳名錄將顯示：<b id="dispShow"></b></div></div>
           </div>
-          <div class="f" id="schoolBox" hidden><label for="school">指定認捐學校（選填）</label><input type="text" id="school" maxlength="40"><div class="hint">捐款 5 萬元以上（鑽石級）可指定認捐學校</div></div>
           <div class="f"><label for="note">備註</label><textarea id="note" maxlength="300"></textarea></div>
         </fieldset>
 
@@ -181,7 +180,6 @@ window.PAGE = { render: function () {
     var s = shownName();
     $('#dispShow').textContent = s || (kind === '公司團體' ? '（請填寫公司・團體名稱）' : '（請先填寫姓名）');
 
-    $('#schoolBox').hidden = !(Number(v('amount')) >= 50000);
   }
   $('#rSame').addEventListener('change', function () {
     if (!this.checked) { ['Name', 'Phone', 'Addr'].forEach(function (k) { $('#r' + k).value = ''; }); }
@@ -221,7 +219,7 @@ window.PAGE = { render: function () {
       amount: Number(v('amount')), method: radio('method'), date: v('date'),
       last5: cash ? '' : v('last5'), collector: cash ? v('collector') : '',
       dispKind: kind, dispMode: kind === '個人' ? radio('dispMode') : '', dispOrg: kind === '公司團體' ? v('dispOrg') : '',
-      school: $('#schoolBox').hidden ? '' : v('school'), note: v('note'),
+      note: v('note'),
       consent: $('#consent').checked, hp: $('#hpz').value };
     var msg = check(p); $('#err').textContent = msg; if (msg) return;
     var btn = $('#send'); btn.disabled = true; btn.textContent = '送出中…';
@@ -233,7 +231,7 @@ window.PAGE = { render: function () {
       var title = p.rType === '公司團體' ? p.rTitle : p.rName;
       $('#formBox').innerHTML = '<div class="done"><span class="ic c4">' + icon('check') + '</span><h2 style="margin:14px 0 6px">謝謝您的愛心！</h2><p>回報編號</p><div class="code">' + esc(r.code) + '</div>' +
         '<p style="margin-top:14px">' + esc(p.dName) + '　NT$ ' + fmt(p.amount) + '　' + esc(p.date) + '</p>' +
-        '<p class="note">財務組對帳後開立收據（抬頭：' + esc(title) + '），郵寄至：' + esc(p.rAddr) + '<br>芳名錄將顯示：' + esc(shownName()) + (p.dEmail ? '<br>確認信已寄到 ' + esc(p.dEmail) : '') + '<br>如有疑問請來信 ' + esc(SITE.contact.email) + '，並告知回報編號。</p>' +
+        '<p class="note">財務組對帳後開立收據（抬頭：' + esc(title) + '），郵寄至：' + esc(p.rAddr) + '<br>芳名錄將顯示：' + esc(shownName()) + (p.dEmail ? '<br>確認信已寄到 ' + esc(p.dEmail) : '') + '<br>如有疑問，請與財務長 林婉瑤 0927-760-901 或 mail：' + esc(SITE.contact.email) + ' 聯繫。</p>' +
         (r.demo ? '<p class="chk" style="font-size:14px">試用模式：資料沒有真的送出</p>' : '') +
         '<p style="margin-top:20px"><a class="btn btn-soft" href="index.html">回首頁</a></p></div>';
       window.scrollTo(0, 0);
