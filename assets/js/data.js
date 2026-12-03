@@ -9,7 +9,7 @@ window.SITE = {
   // 匯款回報表單的 Apps Script 網址；留空＝試用模式（按送出不會真的寄出資料）
   api: 'https://script.google.com/macros/s/AKfycbxexAXSvVDCm-AnmX5pbhscCjcwVto0p7_i5HjddTymTyL3CTb94CJ_bnsr_gtzyfdt/exec',
 
-  ceremony: '2027-01-13T09:00:00+08:00',   // 捐贈儀式（倒數用）
+  ceremony: '2027-01-11T09:00:00+08:00',   // 捐贈儀式（倒數用）
   goal: 875800,                            // 募款目標
   raised: null,                            // 已募金額：財務組每週回報後填數字；null＝不顯示進度條
   raisedAsOf: '',                          // 已募金額統計到哪天，例如 '2026/12/20'
@@ -53,7 +53,7 @@ window.CAMPAIGN = {
   students: 1476,
   perStudent: 500,
   place: '新街國小活動中心',
-  dateText: '2027 年 1 月 13 日（三）上午 9 時',
+  dateText: '2027 年 1 月 11 日（一）上午 9 時',
   districts: [
     { name: '中壢區', schools: 38, students: 1114 },
     { name: '龍潭區', schools: 16, students: 362 }
